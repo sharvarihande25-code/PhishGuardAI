@@ -17,6 +17,17 @@ The application combines machine learning predictions with URL structure analysi
 - **Uncertain Classification:** Identifies predictions where the model is not sufficiently confident.
 - **Scan History:** Saves previous scans in a MySQL database.
 
+## 📸 Project Screenshots
+
+### Homepage
+![PhishGuard AI Homepage](screenshots/homepage.png)
+
+### Scan Results and Risk Analysis
+![PhishGuard AI Scan Results](screenshots/scan-results.png)
+
+### Scan History Dashboard
+![PhishGuard AI Scan History](screenshots/scan-history.png)
+
 ## 🛠️ Technologies Used
 
 **Frontend**
