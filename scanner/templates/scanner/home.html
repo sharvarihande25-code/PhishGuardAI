@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI | Intelligent Phishing Detection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #071321;
+            color: #e5edf5;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #203449;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #35d6c4;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .history-btn {
+            text-decoration: none;
+            background: #35d6c4;
+            color: #071321;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .history-btn:hover {
+            background: #20b9aa;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px 45px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #35d6c4;
+        }
+
+        .hero p {
+            color: #a9bacb;
+            font-size: 17px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .scanner-box {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 30px;
+            background: #102238;
+            border: 1px solid #294158;
+            border-radius: 14px;
+        }
+
+        form {
+            display: flex;
+            gap: 12px;
+        }
+
+        input {
+            flex: 1;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #36516b;
+            background: #071321;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #35d6c4;
+        }
+
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #35d6c4;
+            color: #071321;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #20b9aa;
+        }
+
+        .result {
+            margin: 25px auto;
+            padding: 28px;
+            max-width: 850px;
+            background: #102238;
+            border: 1px solid #294158;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result h3 {
+            color: #35d6c4;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .result h4 {
+            color: #35d6c4;
+            margin: 20px 0 10px;
+        }
+
+        .result p {
+            margin: 10px 0;
+            color: #d0dce8;
+            overflow-wrap: anywhere;
+        }
+
+        .result ul {
+            display: inline-block;
+            text-align: left;
+            padding-left: 25px;
+            margin: 8px auto;
+            max-width: 100%;
+        }
+
+        .result li {
+            margin-bottom: 7px;
+            color: #c6d4e2;
+            overflow-wrap: anywhere;
+        }
+
+        .result.warning {
+            border-color: #e5a23b;
+        }
+
+        .result.danger,
+        .result.error {
+            border-color: #ed5555;
+        }
+
+        .result.safe {
+            border-color: #35d6c4;
+        }
+
+        .score {
+            font-size: 30px;
+            font-weight: bold;
+            color: #35d6c4;
+            margin: 12px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 65px 0 25px;
+            font-size: 29px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            padding: 20px 8% 70px;
+        }
+
+        .feature-card {
+            padding: 25px;
+            background: #102238;
+            border: 1px solid #294158;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #35d6c4;
+        }
+
+        .feature-card h3 {
+            color: #35d6c4;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #a9bacb;
+            font-size: 14px;
+        }
+
+        .analysis-card {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 28px;
+            background: #102238;
+            border: 1px solid #294158;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .analysis-card h2 {
+            color: #35d6c4;
+            margin-bottom: 20px;
+        }
+
+        .analysis-content p {
+            margin: 12px 0;
+            color: #d0dce8;
+            overflow-wrap: anywhere;
+        }
+
+        .analysis-note {
+            font-size: 13px;
+            color: #a9bacb !important;
+            margin-top: 20px !important;
+        }
+
+        .danger-text {
+            color: #ff6b81;
+            font-weight: bold;
+        }
+
+        .safe-text {
+            color: #35d6c4;
+            font-weight: bold;
+        }
+
+        .uncertain-text {
+    color: #e5a23b;
+    font-weight: bold;
+}
+
+.ml-probability {
+    margin: 12px auto;
+    padding: 12px;
+    background: #071321;
+    border: 1px solid #294158;
+    border-radius: 8px;
+    max-width: 500px;
+}
+
+.ml-explanation {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #071321;
+    font-size: 14px;
+}
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #203449;
+            color: #8296aa;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            form {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .scanner-box {
+                margin: 20px;
+            }
+
+            .result {
+                margin: 20px;
+            }
+
+            header {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .header-actions {
+                gap: 12px;
+            }
+
+            .analysis-card {
+                margin: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            PhishGuard <span>AI</span>
+        </div>
+
+        <div class="header-actions">
+
+            <div>Intelligent Security Scanner</div>
+
+            <a href="{% url 'scan_history' %}" class="history-btn">
+                📋 Scan History
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <h1>
+            Protect Yourself from
+            <span>Phishing Attacks</span>
+        </h1>
+
+        <p>
+            Analyze suspicious website URLs using real-world threat
+            intelligence, URL structure analysis, DNS checks,
+            SSL verification and domain registration information.
+        </p>
+
+    </section>
+
+
+    <!-- URL SCANNER -->
+
+    <div class="scanner-box">
+
+        <form method="POST" action="">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="url"
+                placeholder="Enter website URL (e.g. https://example.com)"
+                value="{{ submitted_url }}"
+                required
+            >
+
+            <button type="submit">
+                Scan URL
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- MAIN SCAN RESULT -->
+
+    {% if result %}
+
+    <div class="result {{ status }}">
+
+        <h3>{{ result }}</h3>
+
+        {% if risk_score != None %}
+
+            <p>URL Risk Score</p>
+
+            <div class="score">
+                {{ risk_score }}/100
+            </div>
+
+        {% endif %}
+
+
+        <h4>URL Structure Analysis</h4>
+
+        {% if suspicious_features %}
+
+            <ul>
+
+                {% for feature in suspicious_features %}
+
+                    <li>{{ feature }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>
+                No suspicious URL characteristics detected.
+            </p>
+
+        {% endif %}
+
+
+        {% if feed_status %}
+
+            <h4>Threat Intelligence Analysis</h4>
+
+            <p>{{ feed_status }}</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- DNS AND SSL ANALYSIS -->
+
+    {% if domain_info %}
+
+    <div class="result">
+
+        <h3>Domain Security Analysis</h3>
+
+
+        <h4>DNS Analysis</h4>
+
+        <p>
+            <strong>DNS Status:</strong>
+            {{ domain_info.dns_status }}
+        </p>
+
+
+        <h4>IP Addresses</h4>
+
+        {% if domain_info.ip_addresses %}
+
+            <ul>
+
+                {% for ip in domain_info.ip_addresses %}
+
+                    <li>{{ ip }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>No IP addresses found.</p>
+
+        {% endif %}
+
+
+        <h4>Nameserver Information</h4>
+
+        {% if domain_info.nameservers %}
+
+            <ul>
+
+                {% for ns in domain_info.nameservers %}
+
+                    <li>{{ ns }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>No nameservers found.</p>
+
+        {% endif %}
+
+
+        <h4>Mail Server Information</h4>
+
+        {% if domain_info.mx_records %}
+
+            <ul>
+
+                {% for mx in domain_info.mx_records %}
+
+                    <li>{{ mx }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>No MX records found.</p>
+
+        {% endif %}
+
+
+        <h4>SSL Certificate Analysis</h4>
+
+        <p>
+            <strong>SSL Status:</strong>
+            {{ domain_info.ssl_status }}
+        </p>
+
+        <p>
+            <strong>Certificate Expiry:</strong>
+            {{ domain_info.ssl_expiry|default:"Not available" }}
+        </p>
+
+
+        {% if domain_info.domain_warnings %}
+
+            <h4>Domain Warnings</h4>
+
+            <ul>
+
+                {% for warning in domain_info.domain_warnings %}
+
+                    <li>{{ warning }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- RDAP DOMAIN AGE ANALYSIS -->
+
+    {% if rdap_info %}
+
+    <div class="result">
+
+        <h3>Domain Registration Analysis</h3>
+
+
+        <h4>RDAP Status</h4>
+
+        <p>
+            {{ rdap_info.rdap_status }}
+        </p>
+
+
+        <h4>Domain Creation Date</h4>
+
+        <p>
+            {{ rdap_info.creation_date|default:"Not available" }}
+        </p>
+
+
+        <h4>Domain Age</h4>
+
+        <p>
+
+            {% if rdap_info.domain_age_days != None %}
+
+                {{ rdap_info.domain_age_days }} days
+
+            {% else %}
+
+                Not available
+
+            {% endif %}
+
+        </p>
+
+
+        <h4>Registrar</h4>
+
+        <p>
+            {{ rdap_info.registrar }}
+        </p>
+
+
+        <h4>Domain Status</h4>
+
+        {% if rdap_info.domain_status %}
+
+            <ul>
+
+                {% for item in rdap_info.domain_status %}
+
+                    <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>Not available</p>
+
+        {% endif %}
+
+
+        {% if rdap_info.domain_age_warning %}
+
+            <h4>Domain Age Assessment</h4>
+
+            <p>
+                {{ rdap_info.domain_age_warning }}
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    {% endif %}
+
+
+    <!-- COMBINED RISK ASSESSMENT -->
+
+    {% if combined_verdict %}
+
+    <section class="analysis-card">
+
+        <h2>🛡️ Final Security Assessment</h2>
+
+        <div class="analysis-content">
+
+            <h3>
+                {% if combined_status == "danger" %}
+                    🔴 High Risk
+                {% elif combined_status == "warning" %}
+                    🟠 Medium Risk
+                {% else %}
+                    🟢 Low Risk
+                {% endif %}
+            </h3>
+
+            <p>
+                <strong>Final Verdict:</strong>
+                {{ combined_verdict }}
+            </p>
+
+            <p>
+                <strong>Combined Risk Score:</strong>
+                {{ combined_score }}/100
+            </p>
+
+            <p class="analysis-note">
+                This assessment combines threat intelligence,
+                URL structure analysis and machine learning predictions.
+                A low-risk result does not guarantee website safety.
+            </p>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- FEATURES SECTION -->
+
+    <h2 class="section-title">
+        Our Detection Capabilities
+    </h2>
+
+
+    <section class="features">
+
+        <div class="feature-card">
+
+            <h3>Threat Intelligence</h3>
+
+            <p>
+                Checks submitted URLs against known phishing
+                websites using the OpenPhish threat feed.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <h3>URL Analysis</h3>
+
+            <p>
+                Identifies suspicious keywords, unusual URL
+                structures, IP addresses and other indicators.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <h3>DNS Analysis</h3>
+
+            <p>
+                Examines domain IP addresses, nameservers
+                and mail server records.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <h3>SSL Verification</h3>
+
+            <p>
+                Checks HTTPS certificate validity and
+                certificate expiry information.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <h3>Domain Age Analysis</h3>
+
+            <p>
+                Uses RDAP registration information to identify
+                recently registered domains.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MACHINE LEARNING ANALYSIS -->
+
+{% if ml_result %}
+
+<section class="analysis-card">
+
+    <h2>🤖 Machine Learning Analysis</h2>
+
+    <div class="analysis-content">
+
+        <p>
+            <strong>ML Prediction:</strong>
+
+            <span class="
+                {% if ml_result == 'Phishing' %}
+                    danger-text
+                {% elif ml_result == 'Legitimate' %}
+                    safe-text
+                {% else %}
+                    uncertain-text
+                {% endif %}
+            ">
+                {{ ml_result }}
+            </span>
+        </p>
+
+        <p>
+            <strong>Model Confidence:</strong>
+            {{ ml_confidence }}%
+        </p>
+
+        <div class="ml-probability">
+
+            <p>
+                <strong>Phishing Probability:</strong>
+                {{ ml_phishing_probability }}%
+            </p>
+
+            <p>
+                <strong>Legitimate Probability:</strong>
+                {{ ml_legitimate_probability }}%
+            </p>
+
+        </div>
+
+        <div class="ml-explanation">
+
+            {% if ml_result == "Phishing" %}
+
+                <p class="danger-text">
+                    ⚠️ The model detected strong phishing-related patterns.
+                    Treat this URL as suspicious.
+                </p>
+
+            {% elif ml_result == "Legitimate" %}
+
+                <p class="safe-text">
+                    ✅ The model found stronger indicators of a legitimate URL.
+                    However, this does not guarantee safety.
+                </p>
+
+            {% else %}
+
+                <p class="uncertain-text">
+                    ⚠️ The model could not confidently classify this URL.
+                    Further investigation is recommended.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <p class="analysis-note">
+            This prediction is generated using a trained Random Forest
+            machine learning model. Model probabilities are estimates,
+            not guarantees of website safety.
+        </p>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            PhishGuard AI | Intelligent Phishing Detection System
+        </p>
+
+        <p>
+            Educational Cybersecurity Project.
+            Detection results are indicators, not guarantees of safety.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
